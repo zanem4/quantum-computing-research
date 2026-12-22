@@ -16,9 +16,8 @@ def x_pauli(state: np.ndarray, qubit_index: int) -> np.ndarray:
     ], dtype=np.complex128)
 
     # show gate, state, get and return result
-    hlp.show_op(gate, "X Pauli")
     result = hlp.embed_1q(gate, qubit_index, qubit_count) @ state
-    hlp.show_state(result, "Result after X Pauli")
+    hlp.show_state(result, "Result after X Pauli on qubit " + str(qubit_index))
     return result
 
 def hadamard(state: np.ndarray, qubit_index: int) -> np.ndarray:
@@ -35,9 +34,8 @@ def hadamard(state: np.ndarray, qubit_index: int) -> np.ndarray:
     ], dtype=np.complex128) / np.sqrt(2)
 
     # show state, get and return result
-    hlp.show_op(gate, "Hadamard Gate")
     result = hlp.embed_1q(gate, qubit_index, qubit_count) @ state
-    hlp.show_state(result, "Result after Hadamard Gate")
+    hlp.show_state(result, "Result after Hadamard Gate on qubit " + str(qubit_index))
     return result
 
 def z_pauli(state: np.ndarray, qubit_index: int) -> np.ndarray:
@@ -54,7 +52,6 @@ def z_pauli(state: np.ndarray, qubit_index: int) -> np.ndarray:
     ], dtype=np.complex128)
 
     # show gate, state, get and return result
-    hlp.show_op(gate, "Z Pauli")
     result = hlp.embed_1q(gate, qubit_index, qubit_count) @ state
-    hlp.show_state(result, "Result after Z Pauli")
+    hlp.show_state(result, "Result after Z Pauli on qubit " + str(qubit_index))
     return result

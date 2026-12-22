@@ -32,4 +32,7 @@ def cnot(state: np.ndarray, control_idx: int, target_idx: int) -> np.ndarray:
             # swap rows
             seed[[i, j]] = seed[[j, i]]
 
-    return seed @ state
+    # show gate, state, get and return result
+    result = seed @ state
+    hlp.show_state(result, "Result after CNOT to control qubit " + str(control_idx) + " and target qubit " + str(target_idx))
+    return result

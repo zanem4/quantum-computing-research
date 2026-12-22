@@ -38,7 +38,7 @@ def zeros(n: int) -> np.ndarray:
         raise ValueError("Number of qubits must be at least 1")
     state: np.ndarray = np.zeros(2**n, dtype=np.complex128)
     state[0] = 1
-    show_state(state, "Zeros State")
+    show_state(state, "Initial State")
     return state
 
 def probs(state: np.ndarray) -> np.ndarray:
@@ -61,9 +61,10 @@ def show_state(state: np.ndarray, title: str = "") -> None:
         print(title)
 
     for label, amp, prob in zip(labels, state, p):
-        if prob < 1e-12:
-            continue
-        print(f"  |{label}>  amp={amp:.4f}  p={prob:.4f}")
+        # width 15 fits '-0.0000+0.0000j'; pad so '-' and 'j' don't shift p=
+        amp_str = f"{amp:.4f}"
+        print(f"  |{label}>  amp= {amp_str:>15}  p= {prob:.4f}")
+    print("\n")
 
 def show_op(op: np.ndarray, title: str = "") -> None:
     if title:
