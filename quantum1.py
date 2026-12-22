@@ -1,30 +1,8 @@
 import numpy as np
-
-H = np.array([
-    [1, 1],
-    [1, -1]
-]) / np.sqrt(2)
-
-Z = np.array([
-    [1,  0],
-    [0, -1]
-])
-
-X = np.array([
-    [0, 1],
-    [1, 0]
-])
-
-state = np.array([np.sqrt(0.8), np.sqrt(0.2)])
-
-def probs(state):
-    return np.abs(state)**2
-
-print("Before amplitudes:", state, ", Probabilities:", probs(state))
-
-state = X @ state
-
-print("After X:", state, ", Probabilities:", probs(state))
-
-state = X @ state
-print("After XX:", state, ", Probabilities:", probs(state))
+from quantum_gates import x_pauli, hadamard, z_gate
+from quantum_helpers import zeros, probs, basis_labels
+psi = zeros(2)
+assert np.allclose(psi, [1, 0, 0, 0])
+assert list(basis_labels(2)) == ["00", "01", "10", "11"]
+assert np.allclose(probs(psi), [1, 0, 0, 0])
+print("ok", x_pauli(psi, 0), x_pauli(psi, 1))

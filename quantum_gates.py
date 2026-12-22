@@ -1,31 +1,45 @@
+# imports
 import numpy as np
+from quantum_helpers import n_qubits, valid_index, embed_1q
 
-# gate applied per qubit
-def x_pauli(state: np.ndarray) -> np.ndarray:
+def x_pauli(state: np.ndarray, qubit_index: int) -> np.ndarray:
 
-    # attempt to coerce before applying gate
-    state = coerce_state(state)
+    # get number of qubits (self coerces)
+    qubit_count: int = n_qubits(state)
+    if not valid_index(qubit_index, qubit_count):
+        raise ValueError("Qubit index out of range")
+
+    # construct gate and apply at index
     gate: np.ndarray = np.array([
         [0, 1],
         [1, 0]
-    ])
-    return gate @ state
+    ], dtype=np.complex128)
+    return embed_1q(gate, qubit_index, qubit_count) @ state
 
-def hadamard(state: np.ndarray) -> np.ndarray:
+def hadamard(state: np.ndarray, qubit_index: int) -> np.ndarray:
+
+    # get number of qubits (self coerces)
+    qubit_count: int = n_qubits(state)
+    if not valid_index(qubit_index, qubit_count):
+        raise ValueError("Qubit index out of range")
+
+    # construct gate and apply at index
     gate: np.ndarray = np.array([
         [1, 1],
         [1, -1]
-    ]) / np.sqrt(2)
-    return gate @ state
+    ], dtype=np.complex128) / np.sqrt(2)
+    return embed_1q(gate, qubit_index, qubit_count) @ state
 
-def z_gate(state: np.ndarray) -> np.ndarray:
+def z_gate(state: np.ndarray, qubit_index: int) -> np.ndarray:
+
+    # get number of qubits (self coerces)
+    qubit_count: int = n_qubits(state)
+    if not valid_index(qubit_index, qubit_count):
+        raise ValueError("Qubit index out of range")
+
+    # construct gate and apply at index
     gate: np.ndarray = np.array([
         [1, 0],
         [0, -1]
-    ])
-    return gate @ state
-
-def coerce_state(state: np.ndarray) -> np.ndarray:
-    if state.shape[1] > state.shape[0]:
-        state = state.T
-    return state
+    ], dtype=np.complex128)
+    return embed_1q(gate, qubit_index, qubit_count) @ state
