@@ -26,7 +26,7 @@ def embed_1q(gate: np.ndarray, qubit_index: int, qubit_count: int) -> np.ndarray
         if i == qubit_index:
             op = np.kron(op, gate)
         else:
-            op = np.kron(op, np.eye(2, dtype=np.complex128))
+            op = np.kron(op, identity(1))
 
     return op
 
@@ -45,3 +45,8 @@ def probs(state: np.ndarray) -> np.ndarray:
 
 def basis_labels(n: int) -> list[str]:
     return [bin(i)[2:].zfill(n) for i in range(2**n)]
+
+def identity(n: int) -> np.ndarray:
+    if n < 1:
+        raise ValueError("Number of qubits must be at least 1")
+    return np.eye(2**n, dtype=np.complex128)
