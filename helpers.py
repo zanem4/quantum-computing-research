@@ -1,4 +1,5 @@
 import numpy as np
+import matplotlib.pyplot as plt
 
 def coerce_state(state: np.ndarray) -> np.ndarray:
     if state.ndim == 2:
@@ -71,3 +72,33 @@ def show_op(op: np.ndarray, title: str = "") -> None:
         print(title)
     with np.printoptions(precision=4, suppress=True, linewidth=120):
         print(op)
+
+def numpy_prints(history: list[np.ndarray], qubit_count: int) -> None:
+
+    # header: one column per basis state
+    labels = basis_labels(qubit_count)
+    print("run  " + "  ".join(f"{lab:>6}" for lab in labels))
+
+    for i, p in enumerate(history, 1):
+        print(f"{i:3d}  " + "  ".join(f"{x:6.3f}" for x in p))
+
+def plot_history(history: list[np.ndarray], qubit_count: int) -> None:
+
+    # stack runs as rows: shape (n_runs, 2**qubit_count)
+    H = np.vstack(history)
+    labels = basis_labels(qubit_count)
+    eps = 1e-12  # treat numerical dust as zero
+
+    # one line per basis state; skip states that stay ~0
+    plt.figure(figsize=(10, 6))
+    for j, lab in enumerate(labels):
+        series = H[:, j]
+        if np.any(series > eps):
+            plt.plot(range(1, len(history) + 1), series, label=lab, marker='.')
+
+    plt.xlabel("Run")
+    plt.ylabel("Probability")
+    plt.grid(True)
+    plt.title("Probability of Each Basis State")
+    plt.legend()
+    plt.show()
